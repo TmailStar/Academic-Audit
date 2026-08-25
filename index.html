@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic & Professional Competency Audit</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#24313d; --muted:#6d7a86;
+  --primary:#526b7a; --primary-dark:#3d5361; --accent:#a8b9c3;
+  --line:#dfe5e9; --soft:#eef2f4; --good:#5d826c; --warn:#b18a52; --danger:#a96565;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--ink);
+  background:linear-gradient(135deg,#f4f6f8 0%,#e9eef1 100%); min-height:100vh;
+}
+.app{max-width:920px;margin:auto;padding:28px 18px 50px}
+.header{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:26px 28px; box-shadow:0 10px 30px rgba(45,58,68,.07); margin-bottom:18px;
+}
+.kicker{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--primary);font-weight:700}
+h1{margin:8px 0 7px;font-size:29px;line-height:1.2}
+.subtitle{margin:0;color:var(--muted);line-height:1.6}
+.progress-wrap{margin-top:20px}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.progress{height:7px;background:var(--soft);border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--primary);transition:width .45s ease}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:28px;box-shadow:0 10px 30px rgba(45,58,68,.06);
+}
+.section-tag{font-size:12px;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:1.2px}
+.question-number{font-size:13px;color:var(--muted);margin-top:10px}
+h2{font-size:23px;line-height:1.4;margin:12px 0 10px}
+.description{color:var(--muted);line-height:1.6;margin-bottom:24px}
+.options{display:grid;gap:11px}
+.option{
+  display:flex;align-items:center;gap:13px;padding:15px 16px;border:1px solid var(--line);
+  border-radius:13px;cursor:pointer;transition:.2s;background:#fff;
+}
+.option:hover{border-color:var(--accent);background:#f8fafb;transform:translateY(-1px)}
+.option.selected{border-color:var(--primary);background:#eef3f5;box-shadow:0 0 0 2px rgba(82,107,122,.08)}
+.dot{width:18px;height:18px;border:2px solid #aab6be;border-radius:50%;flex:none}
+.option.selected .dot{border:5px solid var(--primary)}
+.option-text{font-weight:600}.scale{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-weight:400}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+button{
+  border:0;border-radius:11px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:14px;
+}
+.btn-secondary{background:var(--soft);color:var(--ink)}
+.btn-primary{background:var(--primary);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+label{font-size:13px;color:var(--muted);font-weight:600}
+input,select{
+  width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;color:var(--ink);background:#fff;outline:none;
+}
+input:focus,select:focus{border-color:var(--primary)}
+.results-head{text-align:center;padding:12px 0 24px}
+.score-ring{
+  width:142px;height:142px;border-radius:50%;margin:18px auto;
+  display:grid;place-items:center;background:conic-gradient(var(--primary) var(--score),var(--soft) 0);
+  position:relative;
+}
+.score-ring:after{content:"";position:absolute;width:112px;height:112px;border-radius:50%;background:white}
+.score-number{position:relative;z-index:1;font-size:31px;font-weight:800}
+.level{font-weight:800;font-size:18px}
+.summary{color:var(--muted);line-height:1.6;max-width:650px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.metric{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fbfcfc}
+.metric-title{font-size:13px;color:var(--muted);margin-bottom:8px}.metric-value{font-size:25px;font-weight:800}
+.bar{height:7px;background:var(--soft);border-radius:20px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:20px}
+.domains{margin-top:24px}.domains h3{margin:0 0 13px}
+.domain{display:grid;grid-template-columns:145px 1fr 55px;align-items:center;gap:12px;margin:12px 0;font-size:13px}
+.domain-bar{height:8px;background:var(--soft);border-radius:20px;overflow:hidden}.domain-bar i{display:block;height:100%;background:var(--primary)}
+.action-box{margin-top:24px;background:#f6f8f9;border:1px solid var(--line);border-radius:15px;padding:18px}
+.action-box h3{margin:0 0 8px}.action-box ul{margin:8px 0 0 18px;padding:0;line-height:1.8;color:var(--muted)}
+.footer-note{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+@media(max-width:650px){.profile-grid,.grid{grid-template-columns:1fr}.domain{grid-template-columns:110px 1fr 45px}.header,.card{padding:22px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="kicker">Mentor–Mentee Development System</div>
+    <h1>Academic & Professional Competency Audit</h1>
+    <p class="subtitle">A diagnostic assessment of your current academic, professional and career-readiness competencies. Answer each item based on your present ability, not your intended ability.</p>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progressText">Profile</span><span id="progressPercent">0%</span></div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </header>
+
+  <main class="card" id="assessment">
+    <section id="profile">
+      <div class="section-tag">Student profile</div>
+      <h2>Before we begin</h2>
+      <p class="description">Enter your basic details. Your responses are used to generate a developmental competency profile.</p>
+      <div class="profile-grid">
+        <div><label>Student name<input id="name" placeholder="Enter your name"></label></div>
+        <div><label>Programme / course<input id="programme" placeholder="e.g., B.Sc. Psychology"></label></div>
+        <div><label>Year / semester<select id="year"><option value="">Select</option><option>Year 1 / Semester 1–2</option><option>Year 2 / Semester 3–4</option><option>Year 3 / Semester 5–6</option><option>Postgraduate</option></select></label></div>
+        <div><label>Student ID (optional)<input id="studentId" placeholder="Optional"></label></div>
+      </div>
+      <div class="actions"><span></span><button class="btn-primary" onclick="start()">Begin Audit</button></div>
+    </section>
+
+    <section id="questionScreen" class="hidden">
+      <div class="section-tag" id="domain"></div>
+      <div class="question-number" id="qNumber"></div>
+      <h2 id="question"></h2>
+      <p class="description" id="desc"></p>
+      <div class="options" id="options"></div>
+      <div class="actions">
+        <button class="btn-secondary" id="backBtn" onclick="previous()">Back</button>
+        <button class="btn-primary" id="nextBtn" disabled onclick="next()">Continue</button>
+      </div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="results-head">
+        <div class="section-tag">Assessment completed</div>
+        <h2 id="resultName">Competency profile</h2>
+        <div class="score-ring" id="scoreRing"><div class="score-number" id="overallScore">0%</div></div>
+        <div class="level" id="level"></div>
+        <p class="summary" id="summary"></p>
+      </div>
+      <div class="grid">
+        <div class="metric"><div class="metric-title">Academic Competency</div><div class="metric-value" id="academicScore">0%</div><div class="bar"><i id="academicBar"></i></div></div>
+        <div class="metric"><div class="metric-title">Professional Competency</div><div class="metric-value" id="professionalScore">0%</div><div class="bar"><i id="professionalBar"></i></div></div>
+      </div>
+      <div class="domains"><h3>Domain profile</h3><div id="domainResults"></div></div>
+      <div class="action-box"><h3>Recommended development focus</h3><div id="recommendations"></div></div>
+      <div class="actions"><button class="btn-secondary" onclick="restart()">Retake audit</button><button class="btn-primary" onclick="window.print()">Print / Save Report</button></div>
+      <div class="footer-note">This audit is diagnostic and developmental. It is not a substitute for formal academic grading.</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const questions = [
+ {d:"Academic Knowledge",t:"I can explain the key concepts of subjects I have studied without relying entirely on memorised definitions.",c:"academic"},
+ {d:"Academic Knowledge",t:"I can connect concepts from different topics or courses to explain a problem or situation.",c:"academic"},
+ {d:"Critical Thinking",t:"I can distinguish between evidence, assumptions, opinions and conclusions in academic material.",c:"academic"},
+ {d:"Critical Thinking",t:"I can construct an argument and justify my position using appropriate evidence.",c:"academic"},
+ {d:"Academic Reading",t:"I can read a peer-reviewed academic article and identify its main argument, evidence and conclusions.",c:"academic"},
+ {d:"Academic Writing",t:"I can write an academically structured answer with clear arguments, evidence and appropriate referencing.",c:"academic"},
+ {d:"Research Competence",t:"I can independently locate credible scholarly sources using academic databases or search tools.",c:"academic"},
+ {d:"Research Competence",t:"I can understand basic research methodology and identify whether a research design is appropriate for a question.",c:"academic"},
+ {d:"Data Interpretation",t:"I can interpret basic tables, graphs or statistical findings and explain what they mean.",c:"academic"},
+ {d:"Digital & AI Literacy",t:"I can use digital and AI tools responsibly while checking the accuracy and credibility of their outputs.",c:"academic"},
+ {d:"Communication",t:"I can explain an academic idea clearly in an oral presentation to an audience.",c:"professional"},
+ {d:"Professional Communication",t:"I communicate with faculty, peers and professionals using appropriate professional language and etiquette.",c:"professional"},
+ {d:"Teamwork",t:"I contribute reliably to group work, fulfil agreed responsibilities and respond constructively to differences.",c:"professional"},
+ {d:"Problem Solving",t:"When faced with an unfamiliar problem, I can break it into smaller parts and develop possible solutions.",c:"professional"},
+ {d:"Self-Management",t:"I plan my academic workload, meet deadlines and monitor my own progress without constant external reminders.",c:"professional"},
+ {d:"Adaptability",t:"I can adjust my approach when feedback, circumstances or task requirements change.",c:"professional"},
+ {d:"Ethics & Responsibility",t:"I understand the importance of academic integrity, confidentiality, ethical conduct and responsible professional behaviour.",c:"professional"},
+ {d:"Initiative",t:"I actively seek opportunities to learn, practise skills or take responsibility beyond minimum course requirements.",c:"professional"},
+ {d:"Career Awareness",t:"I have a reasonably clear understanding of the skills, qualifications and experiences required for my intended career direction.",c:"professional"},
+ {d:"Professional Readiness",t:"I can present my strengths, experiences and competencies appropriately in a CV, interview or professional interaction.",c:"professional"}
+];
+
+const scale = [
+ ["1","Not yet competent","I require substantial guidance."],
+ ["2","Emerging","I can do this only with considerable support."],
+ ["3","Developing","I can do this in familiar situations with some support."],
+ ["4","Proficient","I can do this independently in most situations."],
+ ["5","Advanced","I can do this independently and can support others."]
+];
+
+let current=-1, answers=Array(questions.length).fill(null);
+
+function start(){
+  if(!document.getElementById("name").value.trim() || !document.getElementById("programme").value.trim() || !document.getElementById("year").value){
+    alert("Please complete your name, programme and year/semester before beginning.");
+    return;
+  }
+  current=0;
+  document.getElementById("profile").classList.add("hidden");
+  document.getElementById("questionScreen").classList.remove("hidden");
+  render();
+}
+function render(){
+  const q=questions[current];
+  document.getElementById("domain").textContent=q.d;
+  document.getElementById("qNumber").textContent=`Question ${current+1} of ${questions.length}`;
+  document.getElementById("question").textContent=q.t;
+  document.getElementById("desc").textContent="Select the statement that best represents your current level of independent performance.";
+  const box=document.getElementById("options"); box.innerHTML="";
+  scale.forEach(s=>{
+    const div=document.createElement("div"); div.className="option"+(answers[current]==s[0]?" selected":"");
+    div.innerHTML=`<div class="dot"></div><div class="option-text">${s[0]} — ${s[1]}<span class="scale">${s[2]}</span></div>`;
+    div.onclick=()=>select(s[0]); box.appendChild(div);
+  });
+  document.getElementById("backBtn").disabled=current===0;
+  document.getElementById("nextBtn").disabled=answers[current]===null;
+  document.getElementById("nextBtn").textContent=current===questions.length-1?"Generate Results":"Continue";
+  updateProgress();
+}
+function select(v){answers[current]=v;render();}
+function next(){
+  if(answers[current]===null)return;
+  if(current===questions.length-1){showResults();return;}
+  current++;render();window.scrollTo({top:0,behavior:"smooth"});
+}
+function previous(){if(current>0){current--;render();}}
+function updateProgress(){
+  const pct=Math.round(((current+1)/questions.length)*100);
+  document.getElementById("progressBar").style.width=pct+"%";
+  document.getElementById("progressPercent").textContent=pct+"%";
+  document.getElementById("progressText").textContent=`Question ${Math.max(current+1,0)} of ${questions.length}`;
+}
+function showResults(){
+  document.getElementById("questionScreen").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+  const vals=answers.map(Number);
+  const overall=Math.round(vals.reduce((a,b)=>a+b,0)/(vals.length*5)*100);
+  const acad=questions.map((q,i)=>q.c==="academic"?vals[i]:null).filter(x=>x!==null);
+  const prof=questions.map((q,i)=>q.c==="professional"?vals[i]:null).filter(x=>x!==null);
+  const a=Math.round(acad.reduce((x,y)=>x+y,0)/(acad.length*5)*100);
+  const p=Math.round(prof.reduce((x,y)=>x+y,0)/(prof.length*5)*100);
+  document.getElementById("resultName").textContent=`${document.getElementById("name").value.trim()}'s Competency Profile`;
+  document.getElementById("overallScore").textContent=overall+"%";
+  document.getElementById("scoreRing").style.setProperty("--score",overall+"%");
+  document.getElementById("academicScore").textContent=a+"%"; document.getElementById("academicBar").style.width=a+"%";
+  document.getElementById("professionalScore").textContent=p+"%"; document.getElementById("professionalBar").style.width=p+"%";
+  let level,summary;
+  if(overall<45){level="Priority Development";summary="Several foundational competencies require structured support and regular mentoring."}
+  else if(overall<65){level="Emerging";summary="Core competencies are developing, but several areas require deliberate practice and mentoring."}
+  else if(overall<80){level="Developing to Proficient";summary="The profile indicates functional competence with identifiable areas for further strengthening."}
+  else if(overall<90){level="Proficient";summary="The student demonstrates a strong overall competency profile with targeted areas for refinement."}
+  else{level="Advanced";summary="The student reports a highly developed competency profile across the assessed domains."}
+  document.getElementById("level").textContent=level;
+  document.getElementById("summary").textContent=summary;
+  const domainMap={};
+  questions.forEach((q,i)=>{if(!domainMap[q.d])domainMap[q.d]=[];domainMap[q.d].push(vals[i]);});
+  const dr=document.getElementById("domainResults");dr.innerHTML="";
+  Object.entries(domainMap).forEach(([d,v])=>{
+    const s=Math.round(v.reduce((a,b)=>a+b,0)/(v.length*5)*100);
+    dr.innerHTML+=`<div class="domain"><span>${d}</span><div class="domain-bar"><i style="width:${s}%"></i></div><strong>${s}%</strong></div>`;
+  });
+  const weakest=Object.entries(domainMap).map(([d,v])=>({d,s:v.reduce((a,b)=>a+b,0)/(v.length*5)*100})).sort((a,b)=>a.s-b.s).slice(0,3);
+  document.getElementById("recommendations").innerHTML="<ul>"+weakest.map(x=>`<li><strong>${x.d}:</strong> set one measurable development goal and review progress with your mentor within 4–6 weeks.</li>`).join("")+"</ul>";
+  document.getElementById("progressBar").style.width="100%";document.getElementById("progressPercent").textContent="100%";document.getElementById("progressText").textContent="Completed";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function restart(){location.reload();}
+</script>
+</body>
+</html>
